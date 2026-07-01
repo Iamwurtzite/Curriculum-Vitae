@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rishik Upadhyay - Premium Interactive CV</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --primary-neon: #38bdf8;
+            --secondary-neon: #818cf8;
+            --accent-neon: #34d399;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-neon: rgba(56, 189, 248, 0.2);
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            color: var(--text-main);
+            background: radial-gradient(circle at 50% 50%, #1e1b4b 0%, var(--bg-dark) 100%);
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Animated background mesh circles */
+        body::before, body::after {
+            content: "";
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: var(--primary-neon);
+            filter: blur(120px);
+            opacity: 0.15;
+            z-index: -1;
+            animation: floatCircle 12s infinite alternate ease-in-out;
+        }
+        body::after {
+            background: var(--secondary-neon);
+            right: 10%;
+            top: 40%;
+            animation-duration: 18s;
+        }
+        @keyframes floatCircle {
+            0% { transform: translateY(0px) rotate(0deg); }
+            100% { transform: translateY(50px) rotate(360deg); }
+        }
+
+        /* Header UI (Glassmorphism) */
+        header {
+            background: rgba(15, 23, 42, 0.85);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 15px 20px;
+        }
+
+        .header-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .header-info h1 {
+            margin: 0;
+            font-size: 28px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            background: linear-gradient(45deg, var(--primary-neon), var(--secondary-neon));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(56, 189, 248, 0.2);
+        }
+
+        .header-info p {
+            margin: 5px 0 0 0;
+            color: var(--text-muted);
+            font-size: 14px;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 12px;
+        }
+
+        .contact-links a {
+            text-decoration: none;
+            color: #ffffff;
+            background: linear-gradient(135deg, #0284c7, #4f46e5);
+            padding: 10px 20px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(79, 70, 229, 0.4);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .contact-links a:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 6px 20px rgba(56, 189, 248, 0.6);
+        }
+
+        /* Dynamic Section Navigation Links */
+        .section-nav {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 12px;
+        }
+
+        .section-nav a {
+            text-decoration: none;
+            color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.03);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.2s ease;
+        }
+
+        .section-nav a:hover {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--primary-neon);
+            border-color: var(--primary-neon);
+            transform: rotate(-1deg) scale(1.03);
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 40px auto;
+            padding: 0 20px;
+            box-sizing: border-box;
+        }
+
+        /* Main Section Card Styling */
+        section {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid var(--border-neon);
+            border-radius: 16px;
+            padding: 35px;
+            margin-bottom: 30px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            scroll-margin-top: 160px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Modern Hover Effects with Subtle Rotations */
+        section:hover {
+            transform: translateY(-5px) scale(1.01) rotate(0.5deg);
+            border-color: var(--secondary-neon);
+            box-shadow: 0 10px 30px rgba(129, 140, 248, 0.15);
+        }
+
+        h2 {
+            color: var(--primary-neon);
+            font-size: 22px;
+            margin-top: 0;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: inline-block;
+            position: relative;
+        }
+
+        h2::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -5px;
+            width: 50%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-neon), transparent);
+        }
+
+        h3 {
+            margin: 15px 0 5px 0;
+            color: #ffffff;
+            font-size: 19px;
+        }
+
+        .date-location {
+            color: var(--accent-neon);
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 15px;
+            letter-spacing: 0.5px;
+        }
+
+        /* Core Skills Grid layout */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .skills-grid div {
+            background: rgba(255, 255, 255, 0.03);
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 15px;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .skills-grid div::before {
+            content: "⚡";
+            color: var(--primary-neon);
+        }
+
+        .skills-grid div:hover {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), transparent);
+            border-color: var(--primary-neon);
+            transform: scale(1.05) rotate(-1.5deg);
+        }
+
+        .tech-skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 30px;
+        }
+
+        .tech-card {
+            background: rgba(15, 23, 42, 0.4);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        ul {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+
+        li {
+            margin-bottom: 12px;
+            color: #e2e8f0;
+        }
+
+        /* Interactive Projects & Milestones styling */
+        .project-item {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.02);
+            border-radius: 12px;
+            border-left: 4px solid var(--primary-neon);
+            transition: all 0.3s ease;
+        }
+
+        .project-item:hover {
+            transform: translateX(5px) rotate(0.2deg);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .key-role {
+            background: linear-gradient(90deg, rgba(52, 211, 153, 0.15), transparent);
+            border-left: 4px solid var(--accent-neon);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 0 12px 12px 0;
+            color: #f0fdf4;
+            box-shadow: 0 5px 15px rgba(52, 211, 153, 0.05);
+        }
+
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .contact-links {
+                width: 100%;
+            }
+            .contact-links a {
+                flex: 1;
+                text-align: center;
+            }
+            .container {
+                padding: 10px;
+                margin: 20px auto;
+            }
+            section {
+                padding: 20px;
+                scroll-margin-top: 260px;
+            }
+            section:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header UI -->
+    <header>
+        <div class="header-container">
+            <div class="header-top">
+                <div class="header-info">
+                    <h1>RISHIK UPADHYAY</h1>
+                    <p>Sadabad (Hathras) 281306</p>
+                </div>
+                <div class="contact-links">
+                    <a href="mailto:rishikupadhyay8445@gmail.com">📧 Email Me</a>
+                    <a href="tel:+918445813293">📞 Call Me</a>
+                </div>
+            </div>
+            
+            <nav class="section-nav">
+                <a href="#profile">Profile</a>
+                <a href="#skills">Core Skills</a>
+                <a href="#experience">Experience</a>
+                <a href="#technical-skills">Technical Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#milestones">MES Milestones</a>
+                <a href="#key-responsibilities" style="background: linear-gradient(135deg, #059669, #10b981); color: white; border: none; font-weight: bold;">Key Responsibilities</a>
+                <a href="#education">Education</a>
+                <a href="#additional-info">Certifications</a>
+            </nav>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- Profile Section -->
+        <section id="profile">
+            <h2>Profile</h2>
+            <p>Proficient Engineer with over 3 years + of experience working in manufacturing industries. Lead role in project planning testing and data analysis of BUDS, ROUTERS, STB and VTS to judge the failures and provide effective solution. Advance knowledge of MES and SQL operations Handling the overseas integration of projects and idea in China and Bangladesh factories. MES expectations, handling and support through ITSM Stickers designing using ZPL (Zebra Programming Language) for different models of Ear buds, ONT, KIMBAL, GRADIENT, STB and VTS manufacturing tools. I always worked on Bartender and 300 DPI and 600 DPI printers configurations.</p>
+        </section>
+
+        <!-- Core Skills Section -->
+        <section id="skills">
+            <h2>Skills</h2>
+            <div class="skills-grid">
+                <div>SQL development</div>
+                <div>Quality control</div>
+                <div>Database managemen</div>
+                <div>Manufacturing process</div>
+                <div>System integration</div>
+                <div>Inventory control</div>
+                <div>Problem solving</div>
+                <div>Networking</div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience">
+            <h2>Experience</h2>
+            
+            <div class="project-item">
+                <h3>ILJIN ELECTRONICS PVT LTD Greater Noida</h3>
+                <div class="date-location">Technical Support and DATABASE Engineer | 02/2025 - Current</div>
+                <p>Seeking a career that is challenging and interesting, and lets me work on the leading areas of technology, a job that gives me opportunities to learn, innovate and enhance my skills and strengths in conjunction with company goals and objectives.</p>
+            </div>
+
+            <div class="project-item">
+                <h3>CALIFONIX TECH AND ELECTRONICS MANUFACTURING PVT LTD</h3>
+                <div class="date-location">MES and DATABASE Engineer | Noida B 17 Sector 85 | 05/2023 - 02/2025</div>
+            </div>
+        </section>
+
+        <!-- Technical Skills Section -->
+        <section id="technical-skills">
+            <h2>Technical Skills</h2>
+            <div class="tech-skills-container">
+                <div class="tech-card">
+                    <h3 style="color: var(--primary-neon);">Languages</h3>
+                    <ul>
+                        <li>SQL</li>
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>DJANGO</li>
+                        <li>ZPL</li>
+                    </ul>
+                </div>
+                <div class="tech-card">
+                    <h3 style="color: var(--secondary-neon);">Database</h3>
+                    <ul>
+                        <li>MONGO DB</li>
+                        <li>ORACLE</li>
+                        <li>MSSQL</li>
+                    </ul>
+                </div>
+                <div class="tech-card">
+                    <h3 style="color: var(--accent-neon);">Basics Knowledge</h3>
+                    <ul>
+                        <li>PYTHON</li>
+                        <li>JAVA SCRIPT</li>
+                        <li>NETWORKING</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects">
+            <h2>Projects</h2>
+            <ul>
+                <li>Using Uart communication make a weight fetcher application</li>
+                <li>Using ZPL Api make a ZPL to sticker label viewer</li>
+                <li>Using python libraries & Tkinter Gui make a online Attendance system using mysql database server & database Using mysql server make a live dashboard and a date wise daily attendance downloader</li>
+                <li>Using MES API make a real-time dashboard to know hourly production model wise & target vs achievement dashboard</li>
+                <li>Using modbus & controller make a wave soldering machine temprature controller and real time data dashboard</li>
+                <li>Using php make online daily production report project save paper cost print cost and supervisors time</li>
+                <li>Using GS and Typescript make a loss time report with email integration specific department wise</li>
+            </ul>
+        </section>
+
+        <!-- MES Projects & Milestones Section -->
+        <section id="milestones">
+            <h2>MES Projects & Milestones</h2>
+            
+            <div class="project-item">
+                <h3 style="color: var(--primary-neon);">MES Station Merge Project</h3>
+                <p>Two Consecutive Station Scan of the Same Codes are Merged To Save Costs and Manpower</p>
+                <div class="key-role">
+                    <strong>KEY ROLE:</strong> Introduction Of the idea, Analysis of the Requirement and Logic Building, Cost Saving of $90 Million per Month
+                </div>
+            </div>
+
+            <div class="project-item">
+                <h3 style="color: var(--primary-neon);">Component Detection, Fool-Proofing Project</h3>
+                <p>Verification of the child Part With the Parents Material To Validate The Component Installed as per The BOM</p>
+                <div class="key-role">
+                    <strong>KEY ROLE:</strong> Introduce The Idea, Team Formation and process implementation Component Mismatch error Reduces From 10% to 0%
+                </div>
+            </div>
+
+            <div class="project-item">
+                <h3 style="color: var(--secondary-neon);">MES Maintenance</h3>
+                <p>MES expectation handling and creating database objects like tables, views, Stored procedures and packages using Oracle PL/SQL Developer</p>
+                <p>Complete Handling, Support and Maintenance of MES in the India FA</p>
+            </div>
+        </section>
+
+        <!-- Key Responsibilities Section -->
+        <section id="key-responsibilities" style="border-color: var(--accent-neon);">
+            <h2 style="color: var(--accent-neon);">Key Responsibility</h2>
+            <ul>
+                <li><strong>Technical Support:</strong> Provide first-level support to end-users for hardware, software, and network related issues</li>
+                <li><strong>Troubleshooting:</strong> Diagnose and resolve technical issues with desktops, laptops, printers, and other peripherals</li>
+                <li><strong>Installation and Configuration:</strong> Install, configure, and maintain operating systems, software applications, and hardware. Anti-Virus installations and Troubleshooting.</li>
+                <li><strong>Remote Support:</strong> Provide remote support to users as required using remote desktop tools.</li>
+                <li><strong>System Maintenance:</strong> Perform routine maintenance tasks such as software updates, patches, and backups</li>
+                <li><strong>Collaboration:</strong> Work closely with other IT team members to resolve complex issues</li>
+                <li>Active Directory Domain, Group Policies, Domain controller migration and upgrades. Knowledge and working experience on Ticketing systems & Remote Administration tools. File and Print sharing, File Server migrations. Microsoft Exchange or Office 365 messaging, Outlook Configurations.</li>
+                <li>Virtual Machine knowledge - VMWare, Virtual Box, Hyper-V.</li>
+                <li>Firewall (Fortigate)- Wi-Fi controller and switch controller (manage AP, manage switch), Dashboard etc.</li>
+                <li>VPN installation and configuration and create the Remote User ID in VPN.</li>
+                <li>Setup the peripheral devices like printers, scanners, and HHT etc. To Manage the switch and AP (Assess Point) though in Firewall and install these devices.</li>
+            </ul>
+        </section>
+
+        <!-- Education and Training Section -->
+        <section id="education">
+            <h2>Education and Training</h2>
+            <ul>
+                <li><strong>Python Full stack With AI</strong> From Ducat Institute Noida (JULY 2025)</li>
+                <li><strong>DIPLOMA IN ELECTRONICS</strong> FROM DIBMT INSTITUTE DELHI (JULY 2024)</li>
+                <li><strong>12th UP BOARD</strong> FROM RBS INTER COLLEGE SADABAD HATHRAS (2021)</li>
+                <li><strong>10th UP BOARD</strong> FROM RBS INTER COLLEGE SADABAD HATHRAS (2019)</li>
+            </ul>
+        </section>
+
+        <!-- Certifications & Languages Section -->
+        <section id="additional-info">
+            <h2>Languages & Certifications</h2>
+            <h3>Languages</h3>
+            <p><span style="color: var(--primary-neon);">HINDI,</span><span style="color: var(--primary-neon);">ENGLISH</span></p>
+            
+            <h3>Certifications</h3>
+            <ul>
+                <li>Participation In Ethical Hacking</li>
+                <li>Certified Python full stack from Ducat</li>
+            </ul>
+        </section>
+
+    </div>
+
+</body>
+</html>
